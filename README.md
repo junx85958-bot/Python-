@@ -6,8 +6,9 @@
 
 1. 把压缩包完整解压到一个文件夹。使用已安装的 Python 3.8 或更高版本。
 2. Windows 双击 **Start-PyTrace.cmd**。也可以在解压目录下运行 `python start.py`，macOS 或 Linux 可用 `python3 start.py`。
-3. 浏览器会打开 **http://127.0.0.1:8765/**。首次运行也可以断网。运行时、标准库、样式及脚本都在包内。
-4. 使用完毕后，在启动窗口按 Ctrl+C 关闭。本机启动器只监听回环地址。若端口被占用，运行 `python start.py --port 8766`。
+3. 浏览器会打开 **http://127.0.0.1:8765/**。
+4. 首次运行也可以断网。运行时、标准库、样式及脚本都在包内。
+5. 使用完毕后，在启动窗口按 Ctrl+C 关闭。本机启动器只监听回环地址。若端口被占用，运行 `python start.py --port 8766`。
 
 页面需要 HTTP 或 HTTPS 来加载 Worker 与 WebAssembly。请从启动器给出的地址访问。
 
@@ -74,5 +75,3 @@
 ## 文件与来源
 
 `dist/app.js` 管理界面、计时和回放，`dist/tracer.py` 生成教学快照，`dist/worker.js` 驱动解释器，`dist/gate-sw.js` 提供静态托管下的暂停通道。内置运行时取自原版 npm 包 pyodide@0.27.7，许可文件在 `dist/runtime/`。
-
-参考文档：[CPython 追踪接口](https://docs.python.org/3.12/library/sys.html#sys.settrace) · [Pyodide 0.27.7 Worker 文档](https://pyodide.org/en/0.27.7/usage/webworker.html)。
